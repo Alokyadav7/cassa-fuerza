@@ -1,0 +1,2487 @@
+<!-- CASA FURETA PREMIUM UPGRADE -->
+<!-- Added recommendations:
+1. Use 4:5 food photography cards with hover zoom.
+2. Replace placeholder images with dish-specific images from a CDN or local assets folder.
+3. Add price chips, calories, and protein indicators.
+4. Add glassmorphism category navigation and animated reveal transitions.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Casa Fureta — House of Strength | Christ University</title>
+    <meta name="description"
+        content="Premium interactive cafe menu for Casa Fureta, Yeshwantpur Campus. Fuel your day with healthy salads, hearty curries, street favorites, and fresh brews.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,650;9..144,750&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0f172a;
+            --espresso: #0f2557;
+            --coffee: #2563eb;
+            --gold: #c5a870;
+            --cream: #fdfdfd;
+            --foam: #f8fafc;
+            --mint: #10b981;
+            --mint-light: #ecfdf5;
+            --egg-color: #d97706;
+            --egg-light: #fffbeb;
+            --nonveg-color: #ef4444;
+            --nonveg-light: #fef2f2;
+            --line: rgba(15, 23, 42, 0.08);
+            --shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--ink);
+            font-family: "Inter", sans-serif;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(197, 168, 112, 0.03) 0%, transparent 40%),
+                #f1f5f9;
+            background-size: cover;
+            -webkit-font-smoothing: antialiased;
+            padding: 20px 10px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Container Main */
+        .menu-container {
+            width: min(1160px, 100%);
+            margin: 0 auto;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* Hero Header */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #0a1128 0%, #102a43 100%);
+            color: #ffffff;
+            padding: 60px clamp(24px, 5vw, 80px);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(37, 99, 235, 0.15), transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .logo-wrapper {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 4px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .logo-wrapper:hover {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            height: 56px;
+            width: auto;
+            max-width: 160px;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .brand-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stamp-text {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .eyebrow {
+            margin-top: 4px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        h1 {
+            font-family: "Fraunces", serif;
+            font-size: clamp(40px, 6vw, 68px);
+            font-weight: 750;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 60%, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            font-family: "Fraunces", serif;
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 400;
+            color: var(--gold);
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .intro {
+            max-width: 580px;
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .food-image-container {
+            width: 100%;
+            height: 280px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid rgba(197, 168, 112, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .hero-food-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .food-image-container:hover .hero-food-img {
+            transform: scale(1.06);
+        }
+
+        /* Sticky Navigation & Search Header */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--line);
+            padding: 16px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .search-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        /* Search Bar */
+        .search-box-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 48px;
+            border: 1.5px solid rgba(15, 23, 42, 0.08);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--ink);
+            background: rgba(15, 23, 42, 0.02);
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--coffee);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        /* Dietary Filter Toggles */
+        .diet-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 999px;
+            background: #ffffff;
+            cursor: pointer;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            background: var(--foam);
+            border-color: var(--ink);
+        }
+
+        .filter-btn.active {
+            background: var(--espresso);
+            color: #ffffff;
+            border-color: var(--espresso);
+        }
+
+        /* Category Anchor Links */
+        .category-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .category-nav::-webkit-scrollbar {
+            display: none;
+            /* Safari & Chrome */
+        }
+
+        .category-nav a {
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: var(--transition);
+            background: rgba(15, 23, 42, 0.03);
+            color: #475569;
+        }
+
+        .category-nav a:hover {
+            background: rgba(15, 23, 42, 0.06);
+            color: var(--ink);
+        }
+
+        .category-nav a.active {
+            background: var(--gold);
+            color: var(--espresso);
+            font-weight: 600;
+        }
+
+        /* Menu Sections */
+        .section {
+            padding: 60px clamp(24px, 5vw, 60px);
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 140px;
+            /* Offset sticky header */
+        }
+
+        .section:nth-child(even) {
+            background: var(--foam);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+
+        .num {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--espresso);
+            color: #ffffff;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(15, 23, 57, 0.15);
+            flex-shrink: 0;
+        }
+
+        h2 {
+            font-family: "Fraunces", serif;
+            font-size: clamp(32px, 4.5vw, 48px);
+            color: var(--espresso);
+            font-weight: 650;
+            line-height: 1.1;
+        }
+
+        .kicker {
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* Grid & Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .item {
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 24px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: stretch;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-media {
+            width: 105px;
+            height: 105px;
+            border-radius: 14px;
+            overflow: hidden;
+            flex-shrink: 0;
+            align-self: center;
+            border: 1px solid var(--line);
+            position: relative;
+        }
+
+        .item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .item:hover .item-img {
+            transform: scale(1.08);
+        }
+
+        .tier-media {
+            width: 100%;
+            height: 160px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .tier-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .tier:hover .tier-img {
+            transform: scale(1.06);
+        }
+
+        .item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+            border-color: var(--gold);
+        }
+
+        /* Dietary Badge Layout */
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        /* Custom Dots */
+        .diet-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border-width: 1.5px;
+            border-style: solid;
+            border-radius: 4px;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .diet-badge.veg {
+            border-color: var(--mint);
+        }
+
+        .diet-badge.veg::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--mint);
+            border-radius: 50%;
+        }
+
+        .diet-badge.egg {
+            border-color: var(--egg-color);
+        }
+
+        .diet-badge.egg::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--egg-color);
+            border-radius: 50%;
+        }
+
+        .diet-badge.nonveg {
+            border-color: var(--nonveg-color);
+        }
+
+        .diet-badge.nonveg::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--nonveg-color);
+            border-radius: 50%;
+        }
+
+        .special-tag {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 99px;
+        }
+
+        .tag-special {
+            background: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .tag-protein {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .tag-spicy {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .item strong {
+            display: block;
+            font-family: "Fraunces", serif;
+            font-size: 21px;
+            font-weight: 650;
+            color: var(--espresso);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .item p {
+            color: #475569;
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Action Buttons */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: auto;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: #ffffff;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--ink);
+        }
+
+        .add-btn:hover {
+            background: var(--espresso);
+            color: #ffffff;
+            border-color: var(--espresso);
+            transform: translateY(-1px);
+        }
+
+        .add-btn.added {
+            background: var(--mint-light);
+            color: var(--mint);
+            border-color: var(--mint);
+        }
+
+        /* Feature Large Cards */
+        .item.feature {
+            grid-column: span 2;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(15, 37, 87, 0.96) 0%, rgba(10, 17, 40, 0.98) 100%),
+                url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80");
+            background-size: cover;
+            background-blend-mode: multiply;
+            background-position: center;
+            color: #ffffff;
+            border: 2px solid var(--gold);
+        }
+
+        .item.feature strong {
+            color: #ffffff;
+            font-size: 26px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .item.feature p {
+            color: #cbd5e1;
+            font-size: 14.5px;
+            max-width: 80%;
+        }
+
+        .item.feature .add-btn {
+            background: transparent;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .item.feature .add-btn:hover {
+            background: var(--gold);
+            color: var(--espresso);
+            border-color: var(--gold);
+        }
+
+        .item.feature .add-btn.added {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border-color: #10b981;
+        }
+
+        /* Thali/Tier Section */
+        .tiers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tier {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tier:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+            border-color: var(--gold);
+        }
+
+        .tier h3 {
+            font-family: "Fraunces", serif;
+            font-size: 28px;
+            color: var(--espresso);
+            margin-bottom: 12px;
+            font-weight: 650;
+        }
+
+        .tier p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        /* Floating Plate Drawer Trigger */
+        .floating-plate-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            background: var(--espresso);
+            color: #ffffff;
+            border: 2px solid var(--gold);
+            border-radius: 999px;
+            padding: 16px 28px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(15, 37, 87, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .floating-plate-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: var(--ink);
+            box-shadow: 0 15px 30px rgba(15, 37, 87, 0.35);
+        }
+
+        .plate-count {
+            background: var(--gold);
+            color: var(--espresso);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* "My Plate" Drawer Container */
+        .plate-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            height: 100vh;
+            background: #ffffff;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--line);
+        }
+
+        .plate-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 24px;
+            background: var(--espresso);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .drawer-header h3 {
+            font-family: "Fraunces", serif;
+            font-size: 24px;
+        }
+
+        .close-drawer {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .drawer-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .empty-plate-text {
+            color: #64748b;
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .drawer-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--foam);
+        }
+
+        .drawer-item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .drawer-item-title {
+            font-family: "Fraunces", serif;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--espresso);
+        }
+
+        .drawer-item-meta {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .remove-item-btn {
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: "IBM Plex Mono", monospace;
+            font-weight: 600;
+            padding: 4px 8px;
+        }
+
+        .remove-item-btn:hover {
+            text-decoration: underline;
+        }
+
+        .drawer-footer {
+            padding: 24px;
+            border-top: 1px solid var(--line);
+            background: var(--foam);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .prep-time-calc {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--espresso);
+            padding: 4px 0;
+        }
+
+        .prep-time-val {
+            font-family: "IBM Plex Mono", monospace;
+            color: var(--gold);
+            font-size: 16px;
+        }
+
+        .drawer-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 99px;
+            cursor: pointer;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--espresso);
+            color: #ffffff;
+            border: 1px solid var(--espresso);
+        }
+
+        .btn-primary:hover {
+            background: var(--ink);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #64748b;
+            border: 1px solid var(--line);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            color: var(--ink);
+        }
+
+        /* Drawer Overlay */
+        .plate-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .plate-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Closing Footer */
+        .closing {
+            padding: 60px 40px;
+            text-align: center;
+            background: var(--espresso);
+            color: var(--foam);
+            border-top: 2px solid var(--gold);
+        }
+
+        .closing .line {
+            font-family: "Fraunces", serif;
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .closing .sub {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .closing .hours {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Empty State */
+        .no-results {
+            grid-column: span 2;
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* Print Mode Adjustments */
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+                padding: 0;
+            }
+
+            .menu-container {
+                width: 100%;
+                margin: 0;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .hero {
+                background: #ffffff;
+                color: #000000;
+                padding: 20px 0;
+                border-bottom: 3px solid #000000;
+                grid-template-columns: 1.4fr 0.6fr;
+            }
+
+            .hero::before {
+                display: none;
+            }
+
+            h1 {
+                background: none;
+                -webkit-text-fill-color: #0f2557;
+            }
+
+            .tagline {
+                color: #c5a870;
+            }
+
+            .intro {
+                color: #475569;
+            }
+
+            .sticky-header,
+            .floating-plate-btn,
+            .plate-drawer,
+            .plate-overlay,
+            .add-btn,
+            .item-media,
+            .tier-media,
+            .no-print {
+                display: none !important;
+            }
+
+            .section {
+                padding: 30px 0;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .section:nth-child(even) {
+                background: transparent;
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .item {
+                background: #ffffff;
+                border: 1px solid #cbd5e1;
+                padding: 16px;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .item.feature {
+                grid-column: span 2;
+                background: #ffffff !important;
+                color: #000000;
+                border: 2px solid #000000;
+            }
+
+            .item.feature strong {
+                color: #000000;
+            }
+
+            .item.feature p {
+                color: #475569;
+                max-width: 100%;
+            }
+
+            .tiers {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .tier {
+                background: #ffffff;
+                border: 1px solid #cbd5e1;
+                padding: 16px;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .closing {
+                background: transparent;
+                color: #000000;
+                border-top: 1px solid #cbd5e1;
+                padding: 30px 0;
+            }
+
+            .closing .line {
+                color: #000000;
+            }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 24px;
+                gap: 30px;
+            }
+
+            .header-brand {
+                justify-content: center;
+            }
+
+            .intro {
+                margin: 0 auto;
+            }
+
+            .food-image-container {
+                height: 220px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .item.feature {
+                grid-column: span 1;
+            }
+
+            .item.feature p {
+                max-width: 100%;
+            }
+
+            .tiers {
+                grid-template-columns: 1fr;
+            }
+
+            .plate-drawer {
+                width: 100vw;
+                right: -100vw;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .item {
+                flex-direction: column-reverse;
+                gap: 16px;
+            }
+
+            .item-media {
+                width: 100%;
+                height: 140px;
+                align-self: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="menu-container">
+        <!-- Hero Banner -->
+        <section class="hero" id="top">
+            <div class="hero-left">
+                <div class="header-brand">
+                    <div class="logo-wrapper">
+                        <img src="logo.JPG" alt="Casa Fureta Logo" class="logo-img"
+                            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%230f2557\'/><text x=\'50\' y=\'58\' font-family=\'serif\' font-size=\'32\' fill=\'%23c5a870\' text-anchor=\'middle\' font-weight=\'bold\'>CF</text></svg>'">
+                    </div>
+                    <div class="brand-meta">
+                        <span class="stamp-text">House of Strength</span>
+                        <p class="eyebrow">Christ University Yeshwanthpur Campus Bangalore</p>
+                    </div>
+                </div>
+                <h1>Casa Fureta</h1>
+                <p class="tagline">Where campus hunger meets serious cafe comfort.</p>
+                <p class="intro">Protein-forward fuel, loaded classics, flaky tawa parathas, comforting rice bowls,
+                    sweet delicacies, and premium hot & cold brews. Crafted for long lectures, gym sessions, study
+                    blocks, and great conversations.</p>
+            </div>
+            <div class="hero-right">
+                <div class="food-image-container">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80"
+                        alt="Exquisite Cafe Food Presentation" class="hero-food-img" onerror="this.src='logo.JPG'">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sticky Navigation & Controls -->
+        <header class="sticky-header no-print">
+            <div class="search-filter-row">
+                <div class="search-box-wrapper">
+                    <span class="search-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                    <input type="text" class="search-input" id="menu-search"
+                        placeholder="Search our delicacies... (e.g. Paratha, Oats, Chai)">
+                </div>
+                <div class="diet-filters">
+                    <button class="filter-btn active" data-diet="all">All Cravings</button>
+                    <button class="filter-btn" data-diet="veg">
+                        <span class="diet-badge veg"></span> Veg
+                    </button>
+                    <button class="filter-btn" data-diet="egg">
+                        <span class="diet-badge egg"></span> Egg
+                    </button>
+                    <button class="filter-btn" data-diet="nonveg">
+                        <span class="diet-badge nonveg"></span> Non-Veg
+                    </button>
+                </div>
+            </div>
+            <nav class="category-nav" aria-label="Menu Sections Shortcut">
+                <a href="#power-house" class="category-link active">Power House</a>
+                <a href="#fast-lane" class="category-link">Fast Lane</a>
+                <a href="#paratha-adda" class="category-link">Paratha Adda</a>
+                <a href="#curry-rice" class="category-link">Curry & Rice Co.</a>
+                <a href="#full-thali" class="category-link">The Full Thali</a>
+                <a href="#sweet-ending" class="category-link">Sweet Ending</a>
+                <a href="#sip-bite" class="category-link">Sip & Bite</a>
+            </nav>
+        </header>
+
+        <!-- 01. POWER HOUSE -->
+        <section class="section" id="power-house">
+            <div class="section-head">
+                <span class="num">01</span>
+                <div>
+                    <h2>The Power House</h2>
+                    <p class="kicker">Protein-rich, clean, and nutritious plates designed to fuel your lectures and
+                        workouts.</p>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="item feature veg"
+                    style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80');"
+                    data-name="Fureta Power Salad (Veg)" data-type="veg" data-time="12 mins">
+                    <div class="card-header-row">
+                        <span class="diet-badge veg" title="Vegetarian"></span>
+                        <span class="special-tag tag-special">House Signature</span>
+                    </div>
+                    <strong>Fureta Power Salad (Veg)</strong>
+                    <p>A nutrient-dense blend of house-grilled paneer cubes, crisp baby spinach, avocado slices,
+                        cucumber, organic cherry tomatoes, and toasted pumpkin seeds, tossed in our signature zesty
+                        lemon-basil vinaigrette.</p>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+
+                <article class="item feature nonveg"
+                    style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80');"
+                    data-name="Fureta Power Salad (Chicken)" data-type="nonveg" data-time="12 mins">
+                    <div class="card-header-row">
+                        <span class="diet-badge nonveg" title="Non-Vegetarian"></span>
+                        <span class="special-tag tag-special">Chef's Special</span>
+                    </div>
+                    <strong>Fureta Power Salad (Chicken)</strong>
+                    <p>Tender flame-grilled chicken breast, creamy avocado, crisp seasonal greens, cherry tomatoes, and
+                        toasted flax seeds, drizzled with a house-crafted citrus-herb vinaigrette.</p>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+
+                <article class="item veg" data-name="Paneer Burrito Roll" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                                <span class="special-tag tag-protein">High Protein</span>
+                            </div>
+                            <strong>Paneer Burrito Roll</strong>
+                            <p>Spiced grilled paneer, charred sweet corn, organic black beans, and herbed brown rice
+                                wrapped in a toasted whole-wheat tortilla with smoky chipotle crema.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/7/77/Paneer_Tikka_Kathi_Roll.jpg"
+                            alt="Paneer Burrito Roll">
+                    </div> -->
+                </article>
+
+                <article class="item nonveg" data-name="Chicken Burrito Roll" data-type="nonveg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge nonveg" title="Non-Vegetarian"></span>
+                                <span class="special-tag tag-protein">High Protein</span>
+                            </div>
+                            <strong>Chicken Burrito Roll</strong>
+                            <p>Warm wheat tortilla packed with slow-cooked shredded chicken, cilantro-lime rice, black
+                                beans, sweet corn, and a cooling drizzle of house jalapeno cream sauce.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/8/88/Chicken_Kathi_Roll.jpg"
+                            alt="Chicken Burrito Roll">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Paneer Rice Bowl" data-type="veg" data-time="12 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Paneer Rice Bowl</strong>
+                            <p>A balanced bowl of warm, fragrant basmati rice, glaze-sauteed paneer chunks, steamed
+                                broccoli, edamame, and carrots, lightly garnished with black sesame seeds.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Paneer_tikka_with_fried_rice_and_hara_chatni.jpg"
+                            alt="Paneer Rice Bowl">
+                    </div> -->
+                </article>
+
+                <article class="item nonveg" data-name="Chicken Rice Bowl" data-type="nonveg" data-time="12 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge nonveg" title="Non-Vegetarian"></span>
+                            </div>
+                            <strong>Chicken Rice Bowl</strong>
+                            <p>Lean chicken breast cubes grilled to perfection, served over warm brown rice with sauteed
+                                tri-color bell peppers, raw avocado slices, and fresh Greek yogurt dip.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Chicken_Tikka_Masala_with_Saffron_Rice.JPG"
+                            alt="Chicken Rice Bowl">
+                    </div> -->
+                </article>
+
+                <article class="item egg" data-name="Egg Bhurji (with Sourdough)" data-type="egg" data-time="8 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge egg" title="Contains Egg"></span>
+                                <span class="special-tag tag-spicy">Spicy 🌶️</span>
+                            </div>
+                            <strong>Egg Bhurji</strong>
+                            <p>Three fresh country eggs scrambled with finely diced onions, tomatoes, green chilies, and
+                                aromatic spices, served alongside toasted sourdough bread or buttered soft pav.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Egg-bhurji.jpg"
+                            alt="Egg Bhurji">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Paneer Bhurji" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Paneer Bhurji</strong>
+                            <p>Fresh crumbled cottage cheese cooked with ginger, garlic, tomatoes, and hand-ground
+                                spices, finished with fresh coriander and served with soft butter-toasted pav.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <div class="item-media">
+                        <!-- <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/0/05/Homemade_Paneer_Bhurji.jpg"
+                            alt="Paneer Bhurji">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Avocado Toast" data-type="veg" data-time="6 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                                <span class="special-tag tag-special">Cafe Classic</span>
+                            </div>
+                            <strong>Avocado Toast</strong>
+                            <p>Creamy, fresh Hass avocado mash spread over a toasted slice of sourdough, seasoned with
+                                sea salt flakes, chili flakes, and organic microgreens.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Avocado_toast.jpg"
+                            alt="Avocado Toast">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Protein Rich Oats" data-type="veg" data-time="5 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                                <span class="special-tag tag-protein">High Protein</span>
+                            </div>
+                            <strong>Protein Rich Oats</strong>
+                            <p>Rolled oats slow-simmered in high-protein almond milk, loaded with fresh banana slices,
+                                organic blueberries, chia seeds, and a warm drizzle of honey.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/8/87/Oatmeal_with_fruits.jpg"
+                            alt="Protein Rich Oats">
+                    </div> -->
+                </article>
+            </div>
+        </section>
+
+        <!-- 02. FAST LANE -->
+        <section class="section" id="fast-lane">
+            <div class="section-head">
+                <span class="num">02</span>
+                <div>
+                    <h2>Fureta Fast Lane</h2>
+                    <p class="kicker">Quick bites, big local flavors, and delicious shareables perfect between classes.
+                    </p>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="item veg" data-name="Pav Bhaji" data-type="veg" data-time="8 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Pav Bhaji</strong>
+                            <p>A classic, buttery street-style mash of mixed vegetables cooked with signature spices,
+                                served with fresh coriander, red onions, lemon, and two buttered pavs.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Famous_Mumbai_Pav_Bhaji.jpg"
+                            alt="Pav Bhaji">
+                    </div> -->
+                </article>
+
+                <article class="item egg" data-name="Egg Ghotala" data-type="egg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge egg" title="Contains Egg"></span>
+                                <span class="special-tag tag-spicy">Spicy 🌶️</span>
+                            </div>
+                            <strong>Egg Ghotala</strong>
+                            <p>A double-butter specialty featuring spicy grated boiled eggs cooked in masala gravy,
+                                topped with a fried sunny-side-up egg and served with toasted pav.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=300&q=80"
+                            alt="Egg Ghotala">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Chole Bhature" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Chole Bhature</strong>
+                            <p>A hearty portion of rich, tangy chickpeas cooked in traditional spices, served with two
+                                oversized, fluffy, golden-fried bhaturas, pickles, and red onion.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Chole_Bhature.jpg"
+                            alt="Chole Bhature">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Chole Kulche" data-type="veg" data-time="8 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Chole Kulche</strong>
+                            <p>Delhi street-style spiced, tangy dried peas salad loaded with green chilies, tomatoes,
+                                and ginger, served with two fluffy, butter-toasted kulchas.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/8/87/Choley_Kulche.jpg"
+                            alt="Chole Kulche">
+                    </div> -->
+                </article>
+
+                <article class="item feature veg"
+                    style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=1200&q=80');"
+                    data-name="Jalapeno Loaded Fries" data-type="veg" data-time="8 mins">
+                    <div class="card-header-row">
+                        <span class="diet-badge veg" title="Vegetarian"></span>
+                        <span class="special-tag tag-special">Highly Shared</span>
+                    </div>
+                    <strong>Jalapeno Loaded Fries</strong>
+                    <p>Thick-cut golden French fries blanketed in a hot, velvety signature Cheddar cheese sauce and
+                        topped with sliced, fiery pickled jalapenos.</p>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+
+                <article class="item veg" data-name="Peri Peri Fries" data-type="veg" data-time="6 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                                <span class="special-tag tag-spicy">Spicy 🌶️</span>
+                            </div>
+                            <strong>Peri Peri Fries</strong>
+                            <p>Hot, crispy French fries tossed in a generous dusting of smoky, tangy African peri-peri
+                                spice blend. Perfect to grab and go.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=300&q=80"
+                            alt="Peri Peri Fries">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Veg Mini Burgers" data-type="veg" data-time="8 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Veg Mini Burgers</strong>
+                            <p>Two bite-sized premium sliders featuring crisp vegetable patties, fresh tomato slices,
+                                shredded lettuce, and a light herb mayonnaise.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80"
+                            alt="Veg Mini Burgers">
+                    </div> -->
+                </article>
+
+                <article class="item nonveg" data-name="Chicken Mini Burgers" data-type="nonveg" data-time="8 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge nonveg" title="Non-Vegetarian"></span>
+                            </div>
+                            <strong>Chicken Mini Burgers</strong>
+                            <p>Two mini brioche sliders with grilled chicken breast patties, melted Cheddar cheese,
+                                pickles, and a rich, smoky barbecue sauce.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=300&q=80"
+                            alt="Chicken Mini Burgers">
+                    </div> -->
+                </article>
+
+                <article class="item nonveg" data-name="Chicken Hotdog" data-type="nonveg" data-time="6 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge nonveg" title="Non-Vegetarian"></span>
+                            </div>
+                            <strong>Chicken Hotdog</strong>
+                            <p>A premium smoked chicken frankfurter cradled in a soft toasted bun, drizzled with
+                                American mustard, sweet relish, and ketchup.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Hot_dog_with_mustard.jpg"
+                            alt="Chicken Hotdog">
+                    </div> -->
+                </article>
+            </div>
+        </section>
+
+        <!-- 03. PARATHA ADDA -->
+        <section class="section" id="paratha-adda">
+            <div class="section-head">
+                <span class="num">03</span>
+                <div>
+                    <h2>Paratha Adda</h2>
+                    <p class="kicker">Warm, flaky, ghee-griddled flatbreads straight from the tawa. Pure homestyle
+                        comfort.</p>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="item veg" data-name="Aloo Paratha" data-type="veg" data-time="8 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Aloo Paratha</strong>
+                            <p>Stone-ground whole wheat dough stuffed with seasoned mashed potatoes, roasted cumin, and
+                                green chilies, griddled with pure ghee and served with fresh curd.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/5/54/Aloo_Paratha_also_known_as_Potato_stuffed_flatbread.JPG"
+                            alt="Aloo Paratha">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Paneer Paratha" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                                <span class="special-tag tag-protein">High Protein</span>
+                            </div>
+                            <strong>Paneer Paratha</strong>
+                            <p>Crispy whole wheat paratha generously stuffed with soft crumbled spiced cottage cheese,
+                                diced coriander, and toasted carom seeds.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Paneer_Paratha.jpg"
+                            alt="Paneer Paratha"> -->
+            </div>
+            </article>
+
+            <article class="item veg" data-name="Gobi Paratha" data-type="veg" data-time="8 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Gobi Paratha</strong>
+                        <p>Delicious golden tawa flatbread filled with seasoned grated cauliflower, ginger
+                            juliennes, and a touch of fresh green chili.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Gobi_Paratha_also_known_as_Cauliflower_stuffed_flatbread.JPG"
+                        alt="Gobi Paratha">
+                </div> -->
+            </article>
+
+            <article class="item veg" data-name="Mix Veg Paratha" data-type="veg" data-time="8 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Mix Veg Paratha</strong>
+                        <p>A wholesome flatbread loaded with a blended mash of carrots, green peas, potatoes,
+                            cauliflower, and rustic Indian spices.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Mix_Vegetable_Paratha.JPG"
+                        alt="Mix Veg Paratha">
+                </div> -->
+            </article>
+
+            <article class="item feature veg"
+                style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80');"
+                data-name="Cheese Paratha" data-type="veg" data-time="10 mins">
+                <div class="card-header-row">
+                    <span class="diet-badge veg" title="Vegetarian"></span>
+                    <span class="special-tag tag-special">Chef's Special</span>
+                </div>
+                <strong>Cheese Paratha</strong>
+                <p>A decadent fusion flatbread stuffed with a molten blend of mozzarella and Cheddar cheese,
+                    seasoned with chili flakes and dry Italian herbs.</p>
+                <div class="card-footer">
+                    <button class="add-btn">Add to Plate</button>
+                </div>
+            </article>
+            </div>
+        </section>
+
+        <!-- 04. CURRY & RICE CO. -->
+        <section class="section" id="curry-rice">
+            <div class="section-head">
+                <span class="num">04</span>
+                <div>
+                    <h2>Curry & Rice Co.</h2>
+                    <p class="kicker">Hearty, slow-simmered, homestyle curries served with aromatic rice that feel like
+                        home.</p>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="item veg" data-name="Rajma Chawal" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Rajma Chawal</strong>
+                            <p>Rich, slow-cooked red kidney beans simmered in a spiced tomato-onion gravy with fresh
+                                ginger and garlic, served over fragrant basmati rice.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/3/30/Rajma_Chawal_from_India.jpg"
+                            alt="Rajma Chawal">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Chole Chawal" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Chole Chawal</strong>
+                            <p>Piquant, dark Amritsari chickpeas cooked in a roasted spice blend, served on a bed of
+                                steaming white basmati rice with sliced red onions.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Chana_Masala_with_Rice.jpg"
+                            alt="Chole Chawal">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Kadhi Chawal" data-type="veg" data-time="12 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Kadhi Chawal</strong>
+                            <p>A soothing, tangy yogurt and gram-flour curry simmered with crispy, spiced onion
+                                fritters, paired with steaming hot basmati rice.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/9/90/Kadhi_Chawal.jpg"
+                            alt="Kadhi Chawal">
+                    </div> -->
+                </article>
+
+                <article class="item feature veg"
+                    style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1200&q=80');"
+                    data-name="Paneer Butter Masala (with Jeera Rice)" data-type="veg" data-time="12 mins">
+                    <div class="card-header-row">
+                        <span class="diet-badge veg" title="Vegetarian"></span>
+                        <span class="special-tag tag-special">Chef's Special</span>
+                    </div>
+                    <strong>Paneer Butter Masala</strong>
+                    <p>Pillowy cottage cheese cubes simmered in a luxurious, creamy tomato and cashew-nut gravy, served
+                        with fluffy jeera rice or buttered whole wheat rotis.</p>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+
+                <article class="item veg" data-name="Dal Makhani (with Rice)" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Dal Makhani</strong>
+                            <p>Velvety black lentils and red kidney beans slow-cooked overnight with fresh cream,
+                                butter, and mild spices, served with hot rice or rotis.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/0/03/Dal_Makhni.jpg"
+                            alt="Dal Makhani">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Veg Pulao" data-type="veg" data-time="10 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Veg Pulao</strong>
+                            <p>Fragrant basmati rice steamed with a vibrant medley of fresh vegetables, aromatic mint
+                                leaves, and whole spices, served with fresh cucumber raita.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Vegetable_Pulao_2.JPG"
+                            alt="Veg Pulao">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Dal Khichdi" data-type="veg" data-time="12 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Dal Khichdi</strong>
+                            <p>Wholesome, comforting rice and yellow lentils cooked together with mild spices, topped
+                                with a generous dollop of hot pure ghee and served with crisp papad.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Dal_Khichadi_with_ghee.jpg"
+                            alt="Dal Khichdi">
+                    </div> -->
+                </article>
+            </div>
+        </section>
+
+        <!-- 05. THE FULL THALI -->
+        <section class="section" id="full-thali">
+            <div class="section-head">
+                <span class="num">05</span>
+                <div>
+                    <h2>The Full Thali</h2>
+                    <p class="kicker">Three exquisite, complete platters crafted for serious appetites and celebratory
+                        lunch breaks.</p>
+                </div>
+            </div>
+            <div class="tiers">
+                <article class="tier veg" data-name="Classic Thali" data-type="veg" data-time="15 mins">
+                    <!-- <div class="tier-media">
+                        <img class="tier-img" src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Veg_Thali.jpg"
+                            alt="Classic Thali">
+                    </div> -->
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <h3>Classic</h3>
+                        <p>A wholesome daily plate containing a choice of homestyle dry vegetable curry, yellow dal
+                            tadka, steamed basmati rice, 2 fresh tawa rotis, and cooling curd.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+
+                <article class="tier veg" data-name="Deluxe Thali" data-type="veg" data-time="15 mins">
+                    <!-- <div class="tier-media"> -->
+                    <!-- <img class="tier-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Indian_Vegetarian_Thali.jpg"
+                            alt="Deluxe Thali">
+                    </div> -->
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                            <span class="special-tag tag-special">Chef's Special</span>
+                        </div>
+                        <h3>Deluxe</h3>
+                        <p>An grand vegetarian feast featuring Paneer Butter Masala, Dal Makhani, fragrant Veg
+                            Pulao, 2
+                            butter rotis, cucumber raita, crunchy papad, and a warm Gulab Jamun for dessert.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+
+                <article class="tier nonveg" data-name="Executive Thali" data-type="nonveg" data-time="15 mins">
+                    <!-- <div class="tier-media">
+                        <img class="tier-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/1/10/Non-Veg_Thali.jpg"
+                            alt="Executive Thali">
+                    </div> -->
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge nonveg" title="Non-Vegetarian"></span>
+                            <span class="special-tag tag-protein">Elite Fuel</span>
+                        </div>
+                        <h3>Executive</h3>
+                        <p>Our ultimate culinary spread featuring Butter Chicken or Shahi Paneer, Dal Makhani, Jeera
+                            Rice, 2 Butter Naan, green salad, raita, roasted papad, and a warm chocolate brownie.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 06. SWEET ENDING -->
+        <section class="section" id="sweet-ending">
+            <div class="section-head">
+                <span class="num">06</span>
+                <div>
+                    <h2>Sweet Ending</h2>
+                    <p class="kicker">Freshly baked, artisanal happiness from our pastry case to celebrate your
+                        milestones.</p>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="item veg" data-name="Bombolini" data-type="veg" data-time="5 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                                <span class="special-tag tag-special">Signature</span>
+                            </div>
+                            <strong>Bombolini</strong>
+                            <p>Light, pillowy Italian yeast doughnuts rolled in fine sugar, filled to order with
+                                decadent dark chocolate ganache or luxurious vanilla bean custard.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/0/00/Bomboloni.jpg"
+                            alt="Bombolini">
+                    </div> -->
+                </article>
+
+                <article class="item veg" data-name="Eclairs" data-type="veg" data-time="5 mins">
+                    <div class="item-content">
+                        <div>
+                            <div class="card-header-row">
+                                <span class="diet-badge veg" title="Vegetarian"></span>
+                            </div>
+                            <strong>Eclairs</strong>
+                            <p>Classic French choux pastry casing piped with a silky, rich chocolate custard and topped
+                                with a glossy, premium dark chocolate glaze.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="add-btn">Add to Plate</button>
+                        </div>
+                    </div>
+                    <!-- <div class="item-media">
+                        <img class="item-img"
+                            src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Chocolate_Eclair.jpg"
+                            alt="Eclairs">
+                    </div> -->
+                </article>
+
+                <article class="item feature veg"
+                    style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1524351199679-46cddf530c04?auto=format&fit=crop&w=1200&q=80');"
+                    data-name="Cheesecake" data-type="veg" data-time="5 mins">
+                    <div class="card-header-row">
+                        <span class="diet-badge veg" title="Vegetarian"></span>
+                        <span class="special-tag tag-special">Best Seller</span>
+                    </div>
+                    <strong>Cheesecake</strong>
+                    <p>A velvety smooth, rich New York-style cheesecake slice set on a buttery graham cracker crust,
+                        topped with a vibrant, fresh strawberry compote.</p>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 07. SIP & BITE -->
+        <section class="section" id="sip-bite">
+            <div class="section-head">
+                <span class="num">07</span>
+                <div>
+                    <h2>Sip & Bite</h2>
+                    <p class="kicker">Perfectly brewed coffees, spiced local tea, and chilled coolers to keep campus
+                        moving.</p>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="item feature veg"
+                    style="background-image: linear-gradient(135deg, rgba(15, 37, 87, 0.94), rgba(10, 17, 40, 0.96)), url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1200&q=80');"
+                    data-name="Masala Chai & Bun Maska" data-type="veg" data-time="5 mins">
+                    <div class="card-header-row">
+                        <span class="diet-badge veg" title="Vegetarian"></span>
+                        <span class="special-tag tag-special">Campus Favorite</span>
+                    </div>
+                    <strong>Masala Chai with Bun Maska</strong>
+                    <p>A steaming cup of CTC tea infused with cardamom, fresh ginger, and black pepper, served with a
+                        warm, pillowy bun slathered with rich salted butter.</p>
+            </div>
+            </article>
+
+            <article class="item veg" data-name="Hot Coffee" data-type="veg" data-time="5 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Hot Coffee</strong>
+                        <p>A rich, full-bodied hot brew prepared from freshly ground South Indian Arabica beans,
+                            finished with a smooth, velvety cap of milk foam.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/e/e3/South_Indian_Filter_Coffee.jpg"
+                        alt="Hot Coffee">
+                </div> -->
+            </article>
+
+            <article class="item veg" data-name="Cold Coffee" data-type="veg" data-time="5 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Cold Coffee</strong>
+                        <p>A refreshing, creamy blend of double-shot espresso, chilled milk, and vanilla ice cream,
+                            blended to frothiness and finished with cocoa powder.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Cold_Coffee.jpg"
+                        alt="Cold Coffee">
+                </div> -->
+            </article>
+
+            <article class="item veg" data-name="Lassi" data-type="veg" data-time="5 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Lassi</strong>
+                        <p>A thick, whipped yogurt drink served ice-cold. Choose between classic sweet cardamom, salted
+                            roasted jeera, or rich Alphonso mango pulp.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img"
+                        src="https://upload.wikimedia.org/wikipedia/commons/4/46/Lassi_served_in_traditional_earthen_glasses.jpg"
+                        alt="Lassi">
+                </div> -->
+            </article>
+
+            <article class="item veg" data-name="Buttermilk (Chaas)" data-type="veg" data-time="5 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Buttermilk</strong>
+                        <p>A cooling, light yogurt-based drink infused with crushed ginger, green chilies, coriander
+                            leaves, roasted cumin, and black salt.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Chaas.JPG"
+                        alt="Buttermilk">
+                </div> -->
+            </article>
+
+            <article class="item veg" data-name="Nimbu Pani" data-type="veg" data-time="5 mins">
+                <div class="item-content">
+                    <div>
+                        <div class="card-header-row">
+                            <span class="diet-badge veg" title="Vegetarian"></span>
+                        </div>
+                        <strong>Nimbu Pani</strong>
+                        <p>Freshly squeezed Indian lime juice mixed with ice-cold mineral water, fresh mint leaves, rock
+                            salt, and sugar syrup. Pure hydration.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="add-btn">Add to Plate</button>
+                    </div>
+                </div>
+                <!-- <div class="item-media">
+                    <img class="item-img" src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Nimbu_Paani.JPG"
+                        alt="Nimbu Pani">
+                </div> -->
+            </article>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="closing">
+            <p class="line">Casa Fureta — House of Strength</p>
+            <p class="sub">Christ University, Yeshwanthpur Campus, Bangalore</p>
+            <p class="hours">Open Daily: 8:30 AM — 9:30 PM | Freshly Prepared, Served with Pride</p>
+        </footer>
+    </main>
+
+    <!-- Floating Action Button for Plate -->
+    <button class="floating-plate-btn no-print" id="plate-trigger">
+        <span>My Plate</span>
+        <span class="plate-count" id="badge-count">0</span>
+    </button>
+
+    <!-- Drawer Backdrop -->
+    <div class="plate-overlay" id="plate-overlay"></div>
+
+    <!-- "My Plate" Drawer -->
+    <aside class="plate-drawer" id="plate-drawer">
+        <div class="drawer-header">
+            <h3>My Selected Plate</h3>
+            <button class="close-drawer" id="close-drawer">&times;</button>
+        </div>
+        <div class="drawer-body" id="drawer-items-list">
+            <!-- Dynamically filled -->
+            <p class="empty-plate-text">Your plate is currently empty.<br>Browse the menu and click "Add to Plate" to
+                queue your meal cravings!</p>
+        </div>
+        <div class="drawer-footer" id="drawer-footer-actions" style="display: none;">
+            <div class="prep-time-calc">
+                <span>Est. Preparation Time:</span>
+                <span class="prep-time-val" id="total-prep-time">0 mins</span>
+            </div>
+            <button class="drawer-btn btn-primary" id="copy-order-btn">Copy Meal Selection</button>
+            <button class="drawer-btn btn-secondary" id="clear-plate-btn">Clear All</button>
+        </div>
+    </aside>
+
+    <!-- Interactive Logic -->
+    <script>
+        // DOM Elements
+        const searchInput = document.getElementById('menu-search');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const categoryLinks = document.querySelectorAll('.category-link');
+        const sections = document.querySelectorAll('.section');
+        const addButtons = document.querySelectorAll('.add-btn');
+        const badgeCount = document.getElementById('badge-count');
+        const plateTrigger = document.getElementById('plate-trigger');
+        const plateDrawer = document.getElementById('plate-drawer');
+        const closeDrawer = document.getElementById('close-drawer');
+        const plateOverlay = document.getElementById('plate-overlay');
+        const drawerItemsList = document.getElementById('drawer-items-list');
+        const drawerFooterActions = document.getElementById('drawer-footer-actions');
+        const totalPrepTimeEl = document.getElementById('total-prep-time');
+        const clearPlateBtn = document.getElementById('clear-plate-btn');
+        const copyOrderBtn = document.getElementById('copy-order-btn');
+
+        // State
+        let selectedPlate = [];
+        let currentDietFilter = 'all';
+        let currentSearchQuery = '';
+
+        // 1. Search & Filter logic combined
+        function updateMenuVisibility() {
+            let activeSectionsCount = 0;
+
+            sections.forEach(section => {
+                const items = section.querySelectorAll('.item, .tier');
+                let visibleItemsInSection = 0;
+
+                items.forEach(item => {
+                    // Extract data from parent if nested in tier
+                    const name = item.getAttribute('data-name') || '';
+                    const description = item.querySelector('p')?.innerText || '';
+                    const dietType = item.getAttribute('data-type') || '';
+
+                    const matchesSearch = name.toLowerCase().includes(currentSearchQuery) ||
+                        description.toLowerCase().includes(currentSearchQuery);
+
+                    const matchesFilter = currentDietFilter === 'all' || dietType === currentDietFilter;
+
+                    if (matchesSearch && matchesFilter) {
+                        item.style.display = 'flex';
+                        visibleItemsInSection++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Hide section header if no items visible
+                if (visibleItemsInSection > 0) {
+                    section.style.display = 'block';
+                    activeSectionsCount++;
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            // Handle empty state
+            let noResultsEl = document.getElementById('no-results-msg');
+            if (activeSectionsCount === 0) {
+                if (!noResultsEl) {
+                    noResultsEl = document.createElement('div');
+                    noResultsEl.id = 'no-results-msg';
+                    noResultsEl.className = 'no-results';
+                    noResultsEl.innerText = "No culinary matches found for your criteria. Try adjusting your filters!";
+                    document.querySelector('.menu-container').insertBefore(noResultsEl, document.querySelector('.closing'));
+                }
+            } else {
+                if (noResultsEl) noResultsEl.remove();
+            }
+        }
+
+        // Search Input listener
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value.toLowerCase().trim();
+            updateMenuVisibility();
+        });
+
+        // Filter button listeners
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentDietFilter = btn.getAttribute('data-diet');
+                updateMenuVisibility();
+            });
+        });
+
+        // Sticky category highlighting
+        window.addEventListener('scroll', () => {
+            let currentActiveSectionId = '';
+            const scrollPos = window.scrollY + 200;
+
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        currentActiveSectionId = section.getAttribute('id');
+                    }
+                }
+            });
+
+            if (currentActiveSectionId) {
+                categoryLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentActiveSectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll to section
+        categoryLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 130;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 2. "My Plate" Cart logic
+        addButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.item, .tier');
+                const name = card.getAttribute('data-name');
+                const time = card.getAttribute('data-time');
+                const type = card.getAttribute('data-type');
+
+                // Check if already in plate
+                const existingIndex = selectedPlate.findIndex(item => item.name === name);
+
+                if (existingIndex > -1) {
+                    // Remove if clicked again
+                    selectedPlate.splice(existingIndex, 1);
+                    btn.classList.remove('added');
+                    btn.innerText = 'Add to Plate';
+                } else {
+                    // Add item
+                    selectedPlate.push({ name, time, type });
+                    btn.classList.add('added');
+                    btn.innerText = 'Added ✓';
+                }
+
+                updatePlateUI();
+            });
+        });
+
+        // Update badge count and drawer contents
+        function updatePlateUI() {
+            badgeCount.innerText = selectedPlate.length;
+
+            if (selectedPlate.length === 0) {
+                drawerItemsList.innerHTML = `
+                    <p class="empty-plate-text">Your plate is currently empty.<br>Browse the menu and click "Add to Plate" to queue your meal cravings!</p>
+                `;
+                drawerFooterActions.style.display = 'none';
+            } else {
+                drawerFooterActions.style.display = 'flex';
+                drawerItemsList.innerHTML = '';
+
+                selectedPlate.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'drawer-item';
+                    div.innerHTML = `
+                        <div class="drawer-item-info">
+                            <span class="diet-badge ${item.type}"></span>
+                            <div>
+                                <div class="drawer-item-title">${item.name}</div>
+                                <div class="drawer-item-meta">Prep: ${item.time}</div>
+                            </div>
+                        </div>
+                        <button class="remove-item-btn" data-index="${index}">Remove</button>
+                    `;
+                    drawerItemsList.appendChild(div);
+                });
+
+                // Attach remove buttons
+                document.querySelectorAll('.remove-item-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = parseInt(e.target.getAttribute('data-index'));
+                        const itemName = selectedPlate[index].name;
+
+                        // Remove from plate array
+                        selectedPlate.splice(index, 1);
+
+                        // Find original card and reset button
+                        const cards = document.querySelectorAll('.item, .tier');
+                        cards.forEach(card => {
+                            if (card.getAttribute('data-name') === itemName) {
+                                const addBtn = card.querySelector('.add-btn');
+                                if (addBtn) {
+                                    addBtn.classList.remove('added');
+                                    addBtn.innerText = 'Add to Plate';
+                                }
+                            }
+                        });
+
+                        updatePlateUI();
+                    });
+                });
+
+                // Calculate preparation time dynamically
+                // Max prep time + minor buffer per additional item
+                const times = selectedPlate.map(item => parseInt(item.time) || 5);
+                const maxTime = Math.max(...times);
+                const totalEstimatedTime = maxTime + Math.min(6, (selectedPlate.length - 1) * 2);
+                totalPrepTimeEl.innerText = `~${totalEstimatedTime} mins`;
+            }
+        }
+
+        // Open Drawer
+        plateTrigger.addEventListener('click', () => {
+            plateDrawer.classList.add('open');
+            plateOverlay.classList.add('active');
+        });
+
+        // Close Drawer
+        closeDrawer.addEventListener('click', closePlateDrawer);
+        plateOverlay.addEventListener('click', closePlateDrawer);
+
+        function closePlateDrawer() {
+            plateDrawer.classList.remove('open');
+            plateOverlay.classList.remove('active');
+        }
+
+        // Clear Plate
+        clearPlateBtn.addEventListener('click', () => {
+            selectedPlate = [];
+            addButtons.forEach(btn => {
+                btn.classList.remove('added');
+                btn.innerText = 'Add to Plate';
+            });
+            updatePlateUI();
+            closePlateDrawer();
+        });
+
+        // Copy Order to Clipboard
+        copyOrderBtn.addEventListener('click', () => {
+            if (selectedPlate.length === 0) return;
+
+            let text = `*My Casa Fureta Selection:*\n`;
+            selectedPlate.forEach(item => {
+                text += `• ${item.name}\n`;
+            });
+
+            const times = selectedPlate.map(item => parseInt(item.time) || 5);
+            const maxTime = Math.max(...times);
+            const totalEstimatedTime = maxTime + Math.min(6, (selectedPlate.length - 1) * 2);
+            text += `\n*Est. Prep Time:* ~${totalEstimatedTime} mins\n_Serving Christ University Yeshwantpur Campus_`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = copyOrderBtn.innerText;
+                copyOrderBtn.innerText = 'Copied to Clipboard! ✓';
+                copyOrderBtn.style.background = '#059669';
+                copyOrderBtn.style.color = '#ffffff';
+                setTimeout(() => {
+                    copyOrderBtn.innerText = originalText;
+                    copyOrderBtn.style.background = '';
+                    copyOrderBtn.style.color = '';
+                }, 2000);
+            }).catch(err => {
+                alert('Could not copy plate details. Please try copying manually!');
+            });
+        });
+    </script>
+</body>
+
+</html>
